@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaFileAlt } from "react-icons/fa";
 
 const socials = [
   { name: "LinkedIn", Icon: FaLinkedin, link: "https://www.linkedin.com/in/joseph-benjamin-barrera-034a6024b/" },
   { name: "GitHub", Icon: FaGithub, link: "https://github.com/Norlant1" },
+  { name: "Resume (PDF)", Icon: FaFileAlt, link: "/Joseph-Barrera-Resume.pdf" },
 ];
 
 export default function Footer() {

@@ -3,7 +3,7 @@
 import { animate, motion, useInView, useMotionValue } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FaArrowRight, FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaArrowRight, FaFileAlt, FaGithub, FaLinkedin } from "react-icons/fa";
 import { RevealWords } from "@/components/globals/Reveal";
 import Magnetic from "@/components/globals/Magnetic";
 
@@ -143,6 +143,16 @@ export default function Introduction() {
                 className="-m-2.5 inline-flex p-2.5 text-muted transition-colors hover:text-ink"
               >
                 <FaLinkedin className="h-5 w-5" />
+              </Link>
+              <Link
+                href="/Joseph-Barrera-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Resume (PDF)"
+                title="Resume"
+                className="-m-2.5 inline-flex p-2.5 text-muted transition-colors hover:text-ink"
+              >
+                <FaFileAlt className="h-5 w-5" />
               </Link>
             </div>
           </motion.div>

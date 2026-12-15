@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import { FaLinkedin, FaGithub, FaWhatsapp, FaEnvelope } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaWhatsapp, FaEnvelope, FaFileAlt } from "react-icons/fa";
 import SectionHeader from "@/components/globals/SectionHeader";
 import { RevealWords } from "@/components/globals/Reveal";
 
@@ -194,6 +194,9 @@ export default function Contact() {
                 </Link>
                 <Link href="https://github.com/Norlant1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="-m-2.5 inline-flex p-2.5 text-muted transition-colors hover:text-ink">
                   <FaGithub className="h-5 w-5" />
+                </Link>
+                <Link href="/Joseph-Barrera-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF)" title="Resume" className="-m-2.5 inline-flex p-2.5 text-muted transition-colors hover:text-ink">
+                  <FaFileAlt className="h-5 w-5" />
                 </Link>
               </div>
             </motion.div>
