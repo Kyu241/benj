@@ -11,7 +11,8 @@ export interface ProjectDetails {
   description: string;
   longDescription: string;
   techStack: string[];
-  url: string;
+  /** Omit when there is no public site; the modal then hides its links. */
+  url?: string;
   image: string;
   highlights?: string[];
   features?: string[];
@@ -174,14 +175,16 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                   >
                     {project.title}
                   </h2>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-underline mono text-xs text-muted hover:text-ink"
-                  >
-                    Live site ↗
-                  </a>
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline mono text-xs text-muted hover:text-ink"
+                    >
+                      Live site ↗
+                    </a>
+                  )}
                 </div>
                 <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
                   {project.description}
@@ -237,17 +240,19 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
               </div>
 
               {/* Footer */}
-              <div className="shrink-0 border-t border-line bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-9">
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3 text-sm font-medium text-background transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-ink-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                >
-                  Visit website
-                  <FiArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              </div>
+              {project.url && (
+                <div className="shrink-0 border-t border-line bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-9">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3 text-sm font-medium text-background transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-ink-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  >
+                    Visit website
+                    <FiArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </div>
+              )}
             </div>
           </motion.div>
         </>

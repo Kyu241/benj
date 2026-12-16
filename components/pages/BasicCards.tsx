@@ -77,6 +77,34 @@ Quality is measured rather than guessed: evaluation runs score the characters' a
     ],
   },
   {
+    title: "Cadence",
+    summary:
+      "AI voice agents that call dance-studio leads and book appointments — debugged, fixed and re-released across three live studios.",
+    tag: "AI · Voice Agents",
+    description:
+      "Voice agents that call new leads for three dance studios, answer their questions and book appointments into the studio's CRM. A booking bug that kept coming back was traced to its root cause, fixed, and shipped to every studio with before-and-after test evidence.",
+    image: "/cadence.svg",
+    preview: { src: "/cadence.svg", fit: "contain" },
+    longDescription: `Cadence is an AI agency's voice-agent product for dance studios. Retell phone agents call new leads, answer their questions and book appointments, while n8n runs the booking tools and everything after the call, and GoHighLevel holds the contacts and bookings. Three studios in the US and Canada run it live.
+
+The booking step had a bug that kept coming back: the agent offered 6 PM, the caller asked "do you have seven?", and the agent booked 6 PM anyway. Earlier fixes kept breaking other paths. The work started with a health check and a month of real calls and n8n errors, mined into 41 verified issues ranked by impact, with wrong bookings and lost leads first. The root cause turned out to be two things together: a model step copied the agent's own offered time as the caller's choice, and a shortcut treated "same as the offered slot" as a yes and booked with no confirmation turn.
+
+The fix removed the shortcut, so every booking now needs a read-back and a yes. A code check asks the caller to clarify when the time it heard matches a slot they just turned down, and the booked time is tied to the time that was actually checked. Nothing shipped on trust: mocked playground runs showed wrong bookings drop from 8 of 8 to 0 of 8 in every studio, and three independent review passes plus 36 regression runs signed off before release. The fix went live on all three studios with a rollback that takes about ten seconds per studio, alongside a 68-case regression catalog for future changes and a two-page report of what was fixed and what was still open.`,
+    techStack: ["Retell AI", "Conversation Flows", "n8n", "GoHighLevel", "Railway"],
+    highlights: ["AI Appointment Setting", "Root-Cause Fix"],
+    features: [
+      "Retell voice agents that call new leads, answer questions and book appointments",
+      "n8n booking tools and post-call processing, with contacts and bookings in GoHighLevel",
+      "A month of real calls and n8n errors mined into 41 verified issues, ranked by impact",
+      "Root cause of the wrong-time booking bug traced and proven",
+      "Every booking now needs a read-back and a clear yes",
+      "A code check that asks the caller to clarify instead of booking a slot they turned down",
+      "Mocked playground tests: wrong bookings dropped from 8 of 8 to 0 of 8 per studio",
+      "68-case regression catalog with caller scripts and pass/fail checks",
+      "Released to three live studios with a ten-second rollback per studio",
+    ],
+  },
+  {
     title: "CAI Studio",
     summary:
       "A no-code platform to build AI studios of specialized, collaborating agents.",
@@ -102,34 +130,6 @@ Agents can work together as a team — one pulling in a colleague when a questio
       "Multi-agent teamwork — an agent pulls in a colleague when a question is outside its role",
       "No-code landing page builder",
       "Publish so end-users can chat with the assistants directly",
-    ],
-  },
-  {
-    title: "Poost Company",
-    summary:
-      "A full custom-packaging e-commerce platform — design, proof, manufacture, and reorder.",
-    tag: "E-commerce",
-    description:
-      "A custom branded packaging e-commerce platform for food, retail, and e-commerce brands — handling design, proofing, in-house manufacturing, and fulfillment end to end.",
-    image: "/poost-company.jpg",
-    preview: { src: "/poost-company.jpg", fit: "cover" },
-    url: "https://poostcompany.com/",
-    longDescription: `Poost Company is a custom packaging marketplace where brands design, approve, and reorder branded packaging — boxes, pouches, cups, wrapping paper, stickers, and more.
-
-Customers start from a product, customize dielines and artwork, then approve a digital or physical proof before anything goes to print. Orders are manufactured in-house with quality control at every stage, then shipped or held in the Poost warehouse for future runs.
-
-Saved specifications turn reordering into a few clicks, and real-time order tracking keeps every run visible from proof to delivery. A "Branding Laboratory" (Poost Studio) offers design consultation, while the Poost Sustainability Alliance frames the brand's push toward responsible materials.`,
-    techStack: ["Shopify", "React", "Supabase", "PostgreSQL", "Node.js", "Tailwind CSS"],
-    highlights: ["E-commerce Platform", "Custom Manufacturing"],
-    features: [
-      "Product customization with digital or physical proof approval before print",
-      "In-house manufacturing with quality control at every stage",
-      "Quick reorder using saved product specifications",
-      "Real-time order progress tracking",
-      "Warehouse storage and fulfillment for future runs",
-      "Branding Laboratory (Poost Studio) for design consultation",
-      "Sustainability-focused materials via the Poost Sustainability Alliance",
-      "Multi-region shipping with best-price positioning",
     ],
   },
   {
